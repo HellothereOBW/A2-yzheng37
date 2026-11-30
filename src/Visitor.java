@@ -18,12 +18,12 @@ public class Visitor extends Person implements Comparable<Visitor> {
     }
     //check if it's the same visitor.
     // two visitors are the same person if their ids are same. 
-    @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (!(o instanceof Visitor)) return false;
-        Visitor v = (Visitor) o;
-        return this.getId().equals(v.getId());
+      @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (!(obj instanceof Visitor)) return false;
+        Visitor other = (Visitor) obj;  // Changed variable name to 'other'
+        return this.getId().equals(other.getId());
     }
     // gotta override hashCode if the system overrides equals, otherwise HashSet breaks.
     // use ID 's hashCode.

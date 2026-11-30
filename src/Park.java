@@ -117,7 +117,7 @@ public class Park {
                         }
                     }
                 } catch (Exception ex) {
-                    System.out.println("[Load] line " + lineNo + " is malformed, skipped: " + line);
+                    System.out.println("[Load] line " + lineNo + " is broken, skipping it -> " + line);
                 }
             }
             System.out.println("[Load] finished: " + path);

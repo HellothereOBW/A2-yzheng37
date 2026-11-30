@@ -9,8 +9,8 @@ public abstract class Person {
         if (id == null || !id.matches("\\d+")) {
             throw new IllegalArgumentException("ID must contain digits only");
         }
-        if (age < 0) {
-            throw new IllegalArgumentException("Age cannot be negative");
+                if (age <= 0 || age >= 100) {
+            throw new IllegalArgumentException("Age must be between 0 and 100");
         }
         this.id = id;
         this.name = name;
@@ -22,9 +22,9 @@ public abstract class Person {
     public int getAge()     { return age; }
 
     public void setName(String name) { this.name = name; }
-    public void setAge(int age) {
-        //check again see if there' s a negative age 
-        if (age < 0) throw new IllegalArgumentException("Age cannot be negative");
+    //check again see if there' s a negative age 
+     public void setAge(int age) {
+        if (age <= 0 || age >= 100) throw new IllegalArgumentException("Age must be between 0 and 100");
         this.age = age;
     }
 

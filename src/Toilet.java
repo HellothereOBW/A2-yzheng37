@@ -31,7 +31,6 @@ public class Toilet implements Inspectable {
         return "result=" + inspectionStatus + ", closed=" + closedForInspection;
     }
 
-    @Override
     public String getInspectionName() {
         return "Toilet(" + location + ")";
     }

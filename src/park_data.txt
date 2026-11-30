@@ -1,12 +1,2 @@
-ATTR|Ride|R2|Carousel|2|1001|Alice
-HIST|R2|2001|Tom|22|Adult
-HIST|R2|2002|Jerry|18|Student
-HIST|R2|2003|Anna|25|Adult
-ATTR|Show|S1|Magic Show|3|1001|Alice
 ATTR|Ride|R1|Roller Coaster|2|1001|Alice
-QUEUE|R1|2002|Jerry|18|Student
-QUEUE|R1|2003|Anna|25|Adult
-HIST|R1|2001|Tom|22|Adult
-HIST|R1|2002|Jerry|18|Student
-HIST|R1|2003|Anna|25|Adult
-ATTR|Show|S2|Parade|2|1001|Alice
+QUEUE|R1|2001|Tom|22|Adult

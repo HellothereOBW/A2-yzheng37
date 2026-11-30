@@ -13,8 +13,11 @@ public class Staff extends Person {
     //the method works for inspectable implemented class
     public void performInspection(Inspectable target, String result) {
         System.out.println("[Inspection] " + getName() + " starts inspecting " + target.getInspectionName());
+        //close it first
         target.startInspection();
-        target.recordInspectionResult(result);// save "passed" or "failed"
+        // save the result
+        target.recordInspectionResult(result);// "passed" or "failed"
+        // reopen it when finished
         target.endInspection();// reopen it when finished
         System.out.println("[Inspection] Done: " + target.getInspectionStatus());
     }

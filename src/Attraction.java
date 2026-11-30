@@ -94,7 +94,7 @@ public abstract class Attraction {
         }
     }
 
-    // Uses the compareTo method in Visitor class
+  // use collections.sort because visitor already implements comparable
     public void displayHistoryByAge() {
         List<Visitor> copy = new ArrayList<>(visitHistory);
         Collections.sort(copy);
