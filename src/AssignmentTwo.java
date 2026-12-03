@@ -8,21 +8,33 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
 
-//The main method is split into eight commented sections
-
+// The main method is split into eight commented sections
 public class AssignmentTwo {
 
     static AtomicInteger globalServed = new AtomicInteger(0);
 
-        public static void main(String[] args) throws Exception {
+    public static void main(String[] args) throws Exception {
+        runMenu();
+    }
+
+    static void runMenu() throws Exception {
         Scanner scanner = new Scanner(System.in);
         boolean running = true;
 
         while (running) {
-            System.out.println("\n=== A2 Test Menu ===");
+            System.out.println("\n== A2 Test Menu ===");
             System.out.println("1. Part 1: People");
-            System.out.print("input 1 to run test1.2 for test2 and so on> ");   //input 1 to 8 wo run the test part
-            
+            System.out.println("2. Part 2: Attractions and Inspection");
+            System.out.println("3. Part 3: Waiting Line");
+            System.out.println("4. Part 4: Visit History");
+            System.out.println("5. Part 5: Running an Attraction");
+            System.out.println("6. Part 6: Park Management");
+            System.out.println("7. Part 7: Save and Load");
+            System.out.println("8. Part 8: Concurrent Running");
+            System.out.println("9. Run ALL tests");
+            System.out.println("0. Exit");
+            System.out.print("input 1 to run test1.2 for test2 and so on> ");
+
             String choice = scanner.nextLine();
 
             switch (choice) {
@@ -44,15 +56,14 @@ public class AssignmentTwo {
                     break;
                 default:
                     System.out.println("invalid choice, try again!");
-                   
             }
         }
         scanner.close();
     }
 
     static void test1() {
-        //1.testing people classes
-        System.out.println("\n=== Part 1: People ===");
+        // 1. testing people classes
+        System.out.println("\n== Part 1: People ===");
         Staff s1 = new Staff("1001", "Alice", 30, "Ride Operator");
         Staff s2 = new Staff("1002", "Bob", 35, "Inspector");
         Visitor v1 = new Visitor("2001", "Tom", 22, "Adult");
@@ -75,7 +86,7 @@ public class AssignmentTwo {
         Staff s2 = new Staff("1002", "Bob", 35, "Inspector");
 
         // 2. attractions & checking if inspection works
-        System.out.println("\n=== Part 2: Attractions and Inspection ===");
+        System.out.println("\n== Part 2: Attractions and Inspection ===");
         Ride ride = new Ride("R1", "Roller Coaster", 2);
         Show show = new Show("S1", "Magic Show", 3);
         Toilet toilet = new Toilet("Gate A");
@@ -85,19 +96,18 @@ public class AssignmentTwo {
         s2.performInspection(ride, "passed");
         s2.performInspection(toilet, "passed");
 
-        // removeOperator and assignOperator work
+        // removeoperator and assignoperator work
         ride.removeOperator();
         ride.assignOperator(s1);
     }
 
     static void test3() {
-        Staff s1 = new Staff("1001", "Alice", 30, "Ride Operator");
         Visitor v1 = new Visitor("2001", "Tom", 22, "Adult");
         Visitor v2 = new Visitor("2002", "Jerry", 18, "Student");
         Visitor v3 = new Visitor("2003", "Anna", 25, "Adult");
         Ride ride = new Ride("R1", "Roller Coaster", 2);
 
-        //3. testing queue (FIFO)
+        // 3. testing queue (FIFO)
         System.out.println("\n=== Part 3: Waiting Line ===");
         ride.joinLine(v1);
         ride.joinLine(v2);
@@ -132,14 +142,14 @@ public class AssignmentTwo {
         Visitor v2 = new Visitor("2002", "Jerry", 18, "Student");
         Visitor v3 = new Visitor("2003", "Anna", 25, "Adult");
 
-        //5. run cycle tests
+        // 5. run cycle tests
         System.out.println("\n=== Part 5: Running an Attraction ===");
         Ride r2 = new Ride("R2", "Carousel", 2);
         r2.assignOperator(s1);
         r2.runCycle();                // queue empty -> should refuse
         r2.joinLine(v1);
         r2.joinLine(v2);
-        r2.runCycle();                 // runs ok
+        r2.runCycle();                  // runs ok
         r2.runCycle();                 // queue empty again -> refuse
         s2.performInspection(r2, "under repair");
         r2.joinLine(v3);
@@ -147,18 +157,17 @@ public class AssignmentTwo {
 
         Show show2 = new Show("S2", "Parade", 2);
         show2.assignOperator(s1);
-        show2.runCycle();             // empty house -> still runs
+        show2.runCycle();               // empty house -> still runs
     }
 
     static void test6() {
-        Staff s1 = new Staff("1001", "Alice", 30, "Ride Operator");
         Ride ride = new Ride("R1", "Roller Coaster", 2);
         Show show = new Show("S1", "Magic Show", 3);
         Ride r2 = new Ride("R2", "Carousel", 2);
         Show show2 = new Show("S2", "Parade", 2);
 
-        // 6. park management (hashmap etc)
-        System.out.println("\n===== Part 6: Park Management =====");
+        // 6. park management hashmap etc
+        System.out.println("\n=== Part 6: Park Management =====");
         Park park = new Park();
         park.register(ride);
         park.register(show);
@@ -180,12 +189,16 @@ public class AssignmentTwo {
         System.out.println("\n==== Part 7: Save and Load ====");
         Park park = new Park();
         park.register(ride);
-        
-        
         ride.joinLine(new Visitor("2001", "Tom", 22, "Adult")); 
         
         // Save the park to a text file
         park.saveToFile("park_data.txt");
+
+        // Load it back into a fresh park to check if it works
+        Park newPark = new Park();
+        newPark.loadFromFile("park_data.txt");
+        newPark.loadFromFile("missing.txt");
+        newPark.reportSeatCounts();
     }
 
     static void test8() throws Exception {
@@ -223,14 +236,13 @@ public class AssignmentTwo {
             }
         };
 
-        //submit the two tasks to the thread pool
+        // submit the two tasks to the thread pool
         pool.submit(task1);
         pool.submit(task2);
         
-        //  tell the pool no more tasks are coming
+        // tell the pool no more tasks are coming
         pool.shutdown();
         pool.awaitTermination(10, TimeUnit.SECONDS);
-               // final check to make sure no data was lost during concurrent updates
         System.out.println("Final total served (using AtomicInteger): " + globalServed.get());
     }
 }
